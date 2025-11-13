@@ -1,0 +1,30 @@
+package figure1;
+
+public class Amazon implements CloudHostingProvider, CDNProvider, CloudStorageProvider {
+
+    @Override
+    public void createServer(String region) {
+        System.out.println("Amazon: creating server in " + region);
+    }
+
+    @Override
+    public void listServers(String region) {
+        System.out.println("Amazon: listing servers in " + region);
+    }
+
+    @Override
+    public String getCDNAddress() {
+        return "https://cdn.amazon-example.com/";
+    }
+
+    @Override
+    public void storeFile(String name) {
+        System.out.println("Amazon storing file: " + name);
+    }
+
+    @Override
+    public String getFile(String name) {
+        return "Amazon file content for " + name;
+    }
+}
+
